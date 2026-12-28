@@ -1,55 +1,43 @@
 class Solution {
-    public int getValidStart(int arr[], int i, int n)
-    {
-        while(i<n-1 && arr[i+1] <= arr[i])
-            i++;
-        
-        return i;
-    }
-
-    public int getBase(int arr[], int i, int n)
-    {
-        while(i<n-1 && arr[i+1] < arr[i])
-            i++;
-
-        return i;
-    }
-
     public int longestMountain(int[] arr) {
-        int n= arr.length;
-        if(n<3)
-            return 0;
 
-        int maxLen=0;
+        int n = arr.length;
+        int maxLength = 0;
 
-        int i= getValidStart(arr, 0, n);
-        int left=i;
-        i++;
+        int i = 1;
 
-        while(i<n)
-        {
-            if(arr[i] > arr[i-1])
-            {
-                i++;
-            }
-            else if(arr[i] < arr[i-1])
-            {
-                int right= getBase(arr, i, n);
-                
-                if(right-left+1 > 2)
-                    maxLen= Math.max(maxLen, right-left+1);
+        while (i < n - 1) {
 
-                i= getValidStart(arr, i, n);
-                left= i;
-                i++;
-            }
-            else
-            {
-                i= getValidStart(arr, i, n);
-                left= i;
+            // Check whether current element is a peak
+            if (arr[i] > arr[i - 1] &&
+                arr[i] > arr[i + 1]) {
+
+                int left = i;
+                int right = i;
+
+                // Expand towards left (increasing slope)
+                while (left > 0 &&
+                       arr[left] > arr[left - 1]) {
+                    left--;
+                }
+
+                // Expand towards right (decreasing slope)
+                while (right < n - 1 &&
+                       arr[right] > arr[right + 1]) {
+                    right++;
+                }
+
+                maxLength = Math.max(
+                    maxLength,
+                    right - left + 1
+                );
+
+                i = right;
+            } else {
                 i++;
             }
         }
-        return maxLen;
+
+        return maxLength;
     }
 }
