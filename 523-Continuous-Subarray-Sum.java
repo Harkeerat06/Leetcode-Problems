@@ -1,20 +1,23 @@
 class Solution {
     public boolean checkSubarraySum(int[] nums, int k) {
+        int n= nums.length;
+        int sum=0;
+
         HashMap<Integer, Integer> map= new HashMap<>();
-        int n= nums.length, sum=0;
-        map.put(0,-1);
+        map.put(0, -1);
 
         for(int i=0; i<n; i++)
         {
             sum+= nums[i];
-            int rem= sum%k;
-
-            int idx= map.getOrDefault(rem, i);
+            int rem= ((sum%k)+k)%k;
             
+            int idx= map.getOrDefault(rem, i);
+
             if(i-idx > 1)
                 return true;
             
-            map.put(rem, idx);
+            if(!map.containsKey(rem))
+                map.put(rem, i);
         }
         return false;
     }
