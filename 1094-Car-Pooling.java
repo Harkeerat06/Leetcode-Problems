@@ -1,26 +1,30 @@
 class Solution {
-    public boolean carPooling(int[][] trips, int capacity) {
-        int[] passengers = new int[1001];
+    public boolean carPooling(int[][] trips, int cap) {
+        Arrays.sort(trips, (a,b) -> {
+            if(a[1] == b[1])
+                return Integer.compare(a[2], b[2]);
+            return Integer.compare(a[1], b[1]);
+        });
 
-        for (int[] trip : trips) {
-            int num = trip[0];
-            int from = trip[1];
-            int to = trip[2];
+        int count=0, idx=0, n= trips.length;
+        int drop[]= new int[1001];
 
-            passengers[from] += num;
-            passengers[to] -= num;
-        }
+        for(int i=trips[0][1]; i<=1000; i++)
+        {
+            count-= drop[i];
 
-        int current = 0;
+            while(idx<n && trips[idx][1] == i)
+            {
+                int psg= trips[idx][0], src= trips[idx][1], dest= trips[idx][2];
+                drop[dest]+= psg;
+                count+= psg;
 
-        for (int i = 0; i <= 1000; i++) {
-            current += passengers[i];
-
-            if (current > capacity) {
-                return false;
+                if(count > cap)
+                    return false;
+                
+                idx++;
             }
         }
-
         return true;
     }
 }
