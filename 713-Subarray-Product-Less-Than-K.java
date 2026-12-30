@@ -1,20 +1,20 @@
 class Solution {
-    public int numSubarrayProductLessThanK(int[] arr, int k) {
-        int n= arr.length;
-        int product=1, left=0, right=0;
-        int count=0;
+    public int numSubarrayProductLessThanK(int[] nums, int k) {
+        int n= nums.length;
+        int left= 0, right=0;
+        int count=0, pro=1;
 
         while(right<n)
         {
-            product*= arr[right];
+            pro*= nums[right];
 
-            while(left<n && product>=k)
+            while(left<right && pro>=k)
             {
-                product/= arr[left];
-                left++;
+                pro/= nums[left++];
             }
 
-            count+= (right-left+1);
+            if(pro<k)
+                count+= right-left+1;
             right++;
         }
         return count;
