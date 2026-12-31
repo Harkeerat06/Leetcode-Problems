@@ -1,47 +1,39 @@
 class Solution {
-    public int subarraysWithKDistinct(int[] nums, int k) {
-        int n = nums.length;
-        int freq[] = new int[n + 1];
+    public int countAtMostK(int nums[], int k, int n)
+    {
+        if(k<=0)
+            return 0;
+        
+        int left=0, right=0;
+        int count=0, dist=0;
+        int freq[]= new int[n+1];
 
-        int left = 0, right = 0;
-        int distinct = 0;
-        int prefix = 0;
-        int ans = 0;
-
-        while (right < n) {
-
-            // Expand window
-            if (freq[nums[right]] == 0)
-                distinct++;
-
+        while(right < n)
+        {
+            int curr= nums[right];
+            if(freq[curr] == 0)
+                dist++;
             freq[nums[right]]++;
 
-            // Shrink if distinct exceeds k
-            while (distinct > k) {
+            while(left<right && dist>k)
+            {
                 freq[nums[left]]--;
 
-                if (freq[nums[left]] == 0)
-                    distinct--;
-
+                if(freq[nums[left]]==0)
+                    dist--;
                 left++;
-                prefix = 0;
             }
 
-            // Find the earliest last occurrence
-            if (distinct == k) {
-
-                while (freq[nums[left]] > 1) {
-                    freq[nums[left]]--;
-                    left++;
-                    prefix++;
-                }
-
-                ans += prefix + 1;
-            }
-
+            if(dist<=k)
+                count+= right-left+1;
             right++;
         }
+        return count;
+    }
 
-        return ans;
+    public int subarraysWithKDistinct(int[] nums, int k) {
+        int n= nums.length;
+
+        return countAtMostK(nums, k, n) - countAtMostK(nums, k-1, n);
     }
 }
