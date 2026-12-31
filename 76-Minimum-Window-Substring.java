@@ -17,8 +17,7 @@ class Solution {
         }
 
         int left=0, right= 0;
-        String ans="";
-        int minLen= slen+1;
+        int minLen= slen+1, start=-1;
         int sf[]= new int[128];
 
         while(right<slen)
@@ -40,7 +39,7 @@ class Solution {
                 if(minLen > right-left)
                 {
                     minLen= right-left;
-                    ans= s.substring(left, right);
+                    start=left;
                 }
 
                 char remCh= s.charAt(left);
@@ -51,6 +50,6 @@ class Solution {
                 left++;
             }
         }
-        return minLen==slen+1 ? "" : ans;
+        return minLen==slen+1 ? "" : s.substring(start, start+minLen);
     }
 }
