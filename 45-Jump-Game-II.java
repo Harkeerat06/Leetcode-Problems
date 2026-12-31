@@ -1,18 +1,21 @@
 class Solution {
     public int jump(int[] nums) {
         int n= nums.length;
-        int dp[]= new int[n];
-        Arrays.fill(dp, Integer.MAX_VALUE);
-        dp[n-1]= 0;
-        
-        for(int i=n-1; i>=0; i--)
+        int count=0, currEnd= 0;
+        int farthest= nums[0];
+
+        for(int i=0; i<n; i++)
         {
-            for(int idx= i; idx<n && idx<=nums[i]+i; idx++)
+            farthest= Math.max(farthest, nums[i]+i);
+            if(i==n-1)
+                return count;
+
+            if(i==currEnd)
             {
-                if(dp[idx]!= Integer.MAX_VALUE)
-                    dp[i]= Math.min(dp[i], 1+dp[idx]);
+                currEnd= farthest;
+                count++;
             }
         }
-        return dp[0];
+        return count;
     }
 }
