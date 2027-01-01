@@ -1,3 +1,5 @@
+/* For decreasing slope, we always set current value=1 and increment all previous values till peak(excluded) by 1.*/
+
 class Solution {
     public int candy(int[] nums) {
         int n = nums.length;
@@ -20,11 +22,12 @@ class Solution {
                 peakCandy = 1;
             }
             else {
+                // count how many values till peak need an increase excluding peak
                 int down = i - peak;
-
                 count += down;
 
-                if (down >= peakCandy)
+                // check if peak also needs an increment
+                if (down >= peakCandy)      
                     count++;
 
                 prev = 1;
